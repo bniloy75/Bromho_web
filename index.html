@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bromho AI Solutions - Bridging AI Potential and Business Reality</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #1e293b;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --neutral: #64748b;
+            --bg: #fafafa;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--bg);
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .tech-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-8px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3);
+            border-color: var(--secondary);
+        }
+        
+        .solution-builder {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border: 2px dashed var(--secondary);
+            min-height: 400px;
+        }
+        
+        .component-item {
+            background: linear-gradient(135deg, var(--secondary), #0891b2);
+            color: white;
+            cursor: grab;
+            transition: all 0.3s ease;
+        }
+        
+        .component-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+        }
+        
+        .component-item:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+        
+        .drop-zone {
+            border: 2px dashed var(--neutral);
+            transition: all 0.3s ease;
+        }
+        
+        .drop-zone.drag-over {
+            border-color: var(--secondary);
+            background: rgba(6, 182, 212, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display font-bold text-2xl text-slate-800">
+                    Bromho <span class="gradient-text">AI</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="solutions.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Solutions</a>
+                    <a href="about.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">About</a>
+                    <a href="contact.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Contact</a>
+                </div>
+                <button class="md:hidden text-slate-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+        <div class="hero-content w-full">
+            <div class="max-w-7xl mx-auto px-6 py-20">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-white">
+                        <h1 class="font-display font-bold text-5xl lg:text-7xl mb-6 leading-tight">
+                            <span id="typed-text"></span>
+                        </h1>
+                        <p class="text-xl lg:text-2xl text-slate-300 mb-8 leading-relaxed">
+                            We bridge the gap between AI potential and business reality through sophisticated middle layer integration, connecting frontend applications with backend LLMs for seamless intelligent solutions.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button onclick="scrollToSolutions()" class="bg-cyan-600 hover:bg-cyan-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105">
+                                Explore Solutions
+                            </button>
+                            <button onclick="openSolutionBuilder()" class="border-2 border-white text-white hover:bg-white hover:text-slate-800 px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300">
+                                Build Your Solution
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="floating">
+                            <img src="resources/integration-diagram.png" alt="AI Integration Architecture" class="w-full h-auto rounded-2xl shadow-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Builder Section -->
+    <section id="solution-builder" class="py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Build Your <span class="gradient-text">AI Integration</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Design your custom AI integration architecture by dragging components into our visual builder. 
+                    See how frontend applications connect with backend LLMs through our intelligent middleware layer.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Component Library -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg scroll-reveal">
+                    <h3 class="font-display font-semibold text-xl text-slate-800 mb-6">Components</h3>
+                    <div class="space-y-4">
+                        <div class="component-item p-4 rounded-lg font-medium" draggable="true" data-component="frontend">
+                            📱 Frontend App
+                        </div>
+                        <div class="component-item p-4 rounded-lg font-medium" draggable="true" data-component="middleware">
+                            ⚡ Middleware Layer
+                        </div>
+                        <div class="component-item p-4 rounded-lg font-medium" draggable="true" data-component="llm">
+                            🧠 LLM Model
+                        </div>
+                        <div class="component-item p-4 rounded-lg font-medium" draggable="true" data-component="database">
+                            🗄️ Database
+                        </div>
+                        <div class="component-item p-4 rounded-lg font-medium" draggable="true" data-component="api">
+                            🔌 API Gateway
+                        </div>
+                        <div class="component-item p-4 rounded-lg font-medium" draggable="true" data-component="cache">
+                            💾 Cache Layer
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Builder Canvas -->
+                <div class="lg:col-span-2">
+                    <div class="solution-builder rounded-2xl p-8 scroll-reveal">
+                        <div class="text-center mb-8">
+                            <h3 class="font-display font-semibold text-2xl text-slate-800 mb-4">Integration Architecture</h3>
+                            <p class="text-slate-600">Drag components here to build your solution</p>
+                        </div>
+                        
+                        <div id="architecture-canvas" class="grid grid-cols-3 gap-6 min-h-80">
+                            <div class="drop-zone rounded-lg p-4 flex items-center justify-center text-slate-400 border-2">
+                                Drop Frontend Here
+                            </div>
+                            <div class="drop-zone rounded-lg p-4 flex items-center justify-center text-slate-400 border-2">
+                                Drop Middleware Here
+                            </div>
+                            <div class="drop-zone rounded-lg p-4 flex items-center justify-center text-slate-400 border-2">
+                                Drop Backend Here
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-center space-x-4">
+                            <button onclick="validateArchitecture()" class="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                                Validate Architecture
+                            </button>
+                            <button onclick="exportArchitecture()" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                                Export Blueprint
+                            </button>
+                            <button onclick="clearCanvas()" class="bg-slate-600 hover:bg-slate-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Our <span class="gradient-text">Technology Stack</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    We leverage cutting-edge technologies to build robust, scalable AI integration solutions 
+                    that connect your applications with the power of large language models.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">🔗</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">LangChain</h3>
+                    <p class="text-slate-600 text-sm">Advanced LLM application framework for complex AI workflows</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">Vector DBs</h3>
+                    <p class="text-slate-600 text-sm">Pinecone, Weaviate, and pgvector for semantic search</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">FastAPI</h3>
+                    <p class="text-slate-600 text-sm">High-performance APIs for seamless integration</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">OpenAI/Claude</h3>
+                    <p class="text-slate-600 text-sm">Leading language models for intelligent processing</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">Redis</h3>
+                    <p class="text-slate-600 text-sm">High-speed caching and session management</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">☁️</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">AWS/Azure</h3>
+                    <p class="text-slate-600 text-sm">Cloud infrastructure for scalable deployments</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">Monitoring</h3>
+                    <p class="text-slate-600 text-sm">Real-time performance tracking and analytics</p>
+                </div>
+                <div class="tech-card rounded-xl p-6 text-center scroll-reveal">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="font-display font-semibold text-lg text-slate-800 mb-2">Security</h3>
+                    <p class="text-slate-600 text-sm">Enterprise-grade security and compliance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Metrics -->
+    <section class="py-20 bg-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl mb-6">
+                    Proven <span class="gradient-text">Performance</span>
+                </h2>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+                    Our middleware solutions deliver exceptional performance metrics across all integration scenarios.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="text-5xl font-bold text-cyan-400 mb-2" data-count="99.9">0</div>
+                    <div class="text-slate-300">% Uptime SLA</div>
+                    <div class="pulse-dot inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="text-5xl font-bold text-amber-400 mb-2" data-count="50">0</div>
+                    <div class="text-slate-300">ms Average Response</div>
+                    <div class="pulse-dot inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="text-5xl font-bold text-cyan-400 mb-2" data-count="1000">0</div>
+                    <div class="text-slate-300">+ Successful Integrations</div>
+                    <div class="pulse-dot inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+                <div class="text-center scroll-reveal">
+                    <div class="text-5xl font-bold text-amber-400 mb-2" data-count="24">0</div>
+                    <div class="text-slate-300">/7 Support Available</div>
+                    <div class="pulse-dot inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="font-display font-bold text-3xl mb-4">
+                    Bromho <span class="gradient-text">AI Solutions</span>
+                </div>
+                <p class="text-slate-400 mb-8 max-w-2xl mx-auto">
+                    Bridging the gap between AI potential and business reality through sophisticated middleware integration solutions.
+                </p>
+                <div class="border-t border-slate-800 pt-8">
+                    <p class="text-slate-500">
+                        © 2025 Bromho AI Solutions LLP. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

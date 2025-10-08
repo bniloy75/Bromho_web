@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Bromho AI Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #1e293b;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --neutral: #64748b;
+            --bg: #fafafa;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--bg);
+        }
+        
+        .font-display {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .contact-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .progress-bar {
+            background: #e2e8f0;
+            height: 4px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease;
+        }
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .input-group input:focus,
+        .input-group textarea:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+        }
+        
+        .input-group label {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            color: #64748b;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            background: white;
+            padding: 0 8px;
+        }
+        
+        .input-group input:focus + label,
+        .input-group textarea:focus + label,
+        .input-group select:focus + label,
+        .input-group input:not(:placeholder-shown) + label,
+        .input-group textarea:not(:placeholder-shown) + label,
+        .input-group select:not([value=""]) + label {
+            top: -8px;
+            font-size: 12px;
+            color: var(--secondary);
+        }
+        
+        .checkbox-group {
+            display: grid grid-cols-2 gap-4;
+        }
+        
+        .checkbox-item {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .checkbox-item:hover {
+            border-color: var(--secondary);
+        }
+        
+        .checkbox-item.selected {
+            border-color: var(--secondary);
+            background: rgba(6, 182, 212, 0.05);
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            display: none;
+        }
+        
+        .checkbox-item.selected::after {
+            content: '✓';
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        .cost-calculator {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            font-semibold text-slate-800;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 20px 20px;
+        }
+        
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+        
+        .faq-question::after {
+            content: '▼';
+            color: var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display font-bold text-2xl text-slate-800">
+                    <a href="index.html">Bromho <span class="gradient-text">AI</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="solutions.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Solutions</a>
+                    <a href="about.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">About</a>
+                    <a href="contact.html" class="nav-link text-cyan-600 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-slate-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12 scroll-reveal">
+                <h1 class="font-display font-bold text-5xl lg:text-6xl text-slate-800 mb-6">
+                    Let's Build Your <span class="gradient-text">AI Solution</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-4xl mx-auto">
+                    Ready to integrate AI into your business? Our team of experts is here to help you design 
+                    and deploy the perfect solution for your needs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="scroll-reveal">
+                    <div class="contact-form p-8">
+                        <div class="mb-8">
+                            <h2 class="font-display font-bold text-3xl text-slate-800 mb-4">Project Consultation</h2>
+                            <p class="text-slate-600">Tell us about your AI integration needs and we'll create a custom solution.</p>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mb-8">
+                            <div class="flex justify-between text-sm text-slate-600 mb-2">
+                                <span>Step <span id="current-step">1</span> of 4</span>
+                                <span id="progress-text">Basic Information</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+                            </div>
+                        </div>
+
+                        <form id="contact-form">
+                            <!-- Step 1: Basic Information -->
+                            <div class="form-step active" id="step-1">
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div class="input-group">
+                                        <input type="text" id="firstName" placeholder=" " required>
+                                        <label for="firstName">First Name</label>
+                                    </div>
+                                    <div class="input-group">
+                                        <input type="text" id="lastName" placeholder=" " required>
+                                        <label for="lastName">Last Name</label>
+                                    </div>
+                                </div>
+                                <div class="input-group">
+                                    <input type="email" id="email" placeholder=" " required>
+                                    <label for="email">Email Address</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="tel" id="phone" placeholder=" ">
+                                    <label for="phone">Phone Number</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="company" placeholder=" " required>
+                                    <label for="company">Company Name</label>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Project Type -->
+                            <div class="form-step" id="step-2">
+                                <h3 class="font-display font-semibold text-xl text-slate-800 mb-6">What type of AI integration do you need?</h3>
+                                <div class="checkbox-group">
+                                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                        <input type="checkbox" name="project-type" value="chatbot">
+                                        <div class="font-semibold text-slate-800">Chatbot & Conversational AI</div>
+                                        <div class="text-sm text-slate-600">Customer service, support automation</div>
+                                    </div>
+                                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                        <input type="checkbox" name="project-type" value="analytics">
+                                        <div class="font-semibold text-slate-800">Data Analysis & Insights</div>
+                                        <div class="text-sm text-slate-600">Business intelligence, reporting</div>
+                                    </div>
+                                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                        <input type="checkbox" name="project-type" value="document">
+                                        <div class="font-semibold text-slate-800">Document Processing</div>
+                                        <div class="text-sm text-slate-600">OCR, text extraction, summarization</div>
+                                    </div>
+                                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                        <input type="checkbox" name="project-type" value="recommendation">
+                                        <div class="font-semibold text-slate-800">Recommendation Engine</div>
+                                        <div class="text-sm text-slate-600">Personalization, content curation</div>
+                                    </div>
+                                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                        <input type="checkbox" name="project-type" value="automation">
+                                        <div class="font-semibold text-slate-800">Process Automation</div>
+                                        <div class="text-sm text-slate-600">Workflow optimization, RPA</div>
+                                    </div>
+                                    <div class="checkbox-item" onclick="toggleCheckbox(this)">
+                                        <input type="checkbox" name="project-type" value="other">
+                                        <div class="font-semibold text-slate-800">Other</div>
+                                        <div class="text-sm text-slate-600">Custom AI solution</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Requirements -->
+                            <div class="form-step" id="step-3">
+                                <h3 class="font-display font-semibold text-xl text-slate-800 mb-6">Project Requirements</h3>
+                                <div class="input-group">
+                                    <select id="timeline" required>
+                                        <option value="">Select Timeline</option>
+                                        <option value="asap">ASAP (Rush - 25% surcharge)</option>
+                                        <option value="1-2months">1-2 Months</option>
+                                        <option value="3-6months">3-6 Months</option>
+                                        <option value="6months+">6+ Months</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <select id="budget" required>
+                                        <option value="">Select Budget Range</option>
+                                        <option value="10k-25k">$10,000 - $25,000</option>
+                                        <option value="25k-50k">$25,000 - $50,000</option>
+                                        <option value="50k-100k">$50,000 - $100,000</option>
+                                        <option value="100k+">$100,000+</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <select id="users">
+                                        <option value="">Expected Monthly Users (Optional)</option>
+                                        <option value="1-100">1 - 100 users</option>
+                                        <option value="100-1000">100 - 1,000 users</option>
+                                        <option value="1000-10000">1,000 - 10,000 users</option>
+                                        <option value="10000+">10,000+ users</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <textarea id="description" rows="4" placeholder=" " required></textarea>
+                                    <label for="description">Project Description</label>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Contact Preferences -->
+                            <div class="form-step" id="step-4">
+                                <h3 class="font-display font-semibold text-xl text-slate-800 mb-6">Contact Preferences</h3>
+                                <div class="input-group">
+                                    <select id="contact-method" required>
+                                        <option value="">Preferred Contact Method</option>
+                                        <option value="email">Email</option>
+                                        <option value="phone">Phone Call</option>
+                                        <option value="video">Video Conference</option>
+                                        <option value="in-person">In-Person Meeting</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <select id="contact-time">
+                                        <option value="">Best Time to Contact (Optional)</option>
+                                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                                        <option value="afternoon">Afternoon (12 PM - 5 PM)</option>
+                                        <option value="evening">Evening (5 PM - 8 PM)</option>
+                                        <option value="anytime">Anytime</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <textarea id="additional-info" rows="3" placeholder=" "></textarea>
+                                    <label for="additional-info">Additional Information (Optional)</label>
+                                </div>
+                            </div>
+
+                            <!-- Navigation Buttons -->
+                            <div class="flex justify-between mt-8">
+                                <button type="button" id="prev-btn" onclick="previousStep()" class="bg-slate-600 hover:bg-slate-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300" style="display: none;">
+                                    Previous
+                                </button>
+                                <button type="button" id="next-btn" onclick="nextStep()" class="bg-cyan-600 hover:bg-cyan-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ml-auto">
+                                    Next Step
+                                </button>
+                                <button type="submit" id="submit-btn" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 ml-auto" style="display: none;">
+                                    Send Message
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Success Message -->
+                        <div class="success-message" id="success-message">
+                            <div class="text-2xl mb-4">✅</div>
+                            <h3 class="font-display font-bold text-xl mb-2">Thank You!</h3>
+                            <p>Your message has been sent successfully. We'll get back to you within 24 hours.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cost Calculator -->
+                <div class="scroll-reveal">
+                    <div class="cost-calculator p-8">
+                        <h3 class="font-display font-bold text-2xl text-slate-800 mb-6">Project Cost Estimator</h3>
+                        <p class="text-slate-600 mb-8">Get an instant estimate based on your requirements.</p>
+
+                        <div class="space-y-6">
+                            <div class="bg-white rounded-xl p-6 border border-gray-200">
+                                <h4 class="font-semibold text-lg text-slate-800 mb-4">Base Integration</h4>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-slate-600">Middleware Setup</span>
+                                    <span class="font-bold text-cyan-600" id="base-cost">$5,000</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-slate-600">API Development</span>
+                                    <span class="font-bold text-cyan-600" id="api-dev-cost">$3,000</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Testing & QA</span>
+                                    <span class="font-bold text-cyan-600" id="qa-cost">$2,000</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-6 border border-gray-200">
+                                <h4 class="font-semibold text-lg text-slate-800 mb-4">Add-ons</h4>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-slate-600">Advanced Analytics</span>
+                                    <span class="font-bold text-amber-600" id="analytics-cost">$0</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-slate-600">Custom Training</span>
+                                    <span class="font-bold text-amber-600" id="training-cost">$0</span>
+                                </div>
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="text-slate-600">Priority Support</span>
+                                    <span class="font-bold text-amber-600" id="support-cost">$0</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-600">Rush Delivery</span>
+                                    <span class="font-bold text-amber-600" id="rush-cost">$0</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-gradient-to-r from-cyan-600 to-blue-600 text-white rounded-xl p-6">
+                                <div class="flex justify-between items-center mb-2">
+                                    <span class="font-semibold">Estimated Total</span>
+                                    <span class="font-bold text-2xl" id="total-estimate">$10,000</span>
+                                </div>
+                                <div class="text-sm opacity-90">
+                                    *Final pricing may vary based on specific requirements
+                                </div>
+                            </div>
+
+                            <button onclick="requestQuote()" class="w-full bg-slate-800 hover:bg-slate-900 text-white py-4 rounded-lg font-semibold transition-all duration-300">
+                                Request Detailed Quote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Get answers to common questions about our AI integration services and processes.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="faq-item scroll-reveal" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        How long does a typical AI integration project take?
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600">
+                            Project timelines vary based on complexity. Simple integrations can be completed in 2-4 weeks, 
+                            while complex enterprise solutions may take 3-6 months. We'll provide a detailed timeline 
+                            during the consultation phase based on your specific requirements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        What LLM models do you support?
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600">
+                            We support all major LLM models including OpenAI GPT-4, Anthropic Claude 3, Meta Llama 3, 
+                            Google Gemini, and many others. We can also integrate custom or fine-tuned models 
+                            based on your specific needs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        How do you ensure data security and privacy?
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600">
+                            We implement enterprise-grade security measures including end-to-end encryption, 
+                            SOC 2 Type II compliance, regular security audits, and data isolation. We can also 
+                            deploy solutions on-premise or in your private cloud for maximum security.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        What is the typical cost of an AI integration project?
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600">
+                            Costs vary based on project scope and complexity. Basic integrations start at $10,000, 
+                            while enterprise solutions can range from $50,000 to $200,000+. Our cost estimator 
+                            above can provide a preliminary estimate based on your requirements.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        Do you provide ongoing support and maintenance?
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600">
+                            Yes, we offer comprehensive support packages including 24/7 monitoring, regular updates, 
+                            performance optimization, and technical support. Support tiers range from basic 
+                            business hours support to premium 24/7 dedicated support.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-item scroll-reveal" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        Can you integrate with our existing systems?
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-slate-600">
+                            Absolutely. Our middleware is designed to integrate seamlessly with existing systems 
+                            including CRMs, ERPs, databases, and custom applications. We support various 
+                            integration methods including APIs, webhooks, and database connections.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Get In <span class="gradient-text">Touch</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Prefer to reach out directly? Here are additional ways to connect with our team.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center scroll-reveal">
+                    <div class="text-4xl mb-4">📧</div>
+                    <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Email Us</h3>
+                    <p class="text-slate-600 mb-4">Get a response within 24 hours</p>
+                    <a href="mailto:hello@bromho.ai" class="text-cyan-600 font-semibold hover:text-cyan-700 transition-colors">
+                        hello@bromho.ai
+                    </a>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="text-4xl mb-4">📞</div>
+                    <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Call Us</h3>
+                    <p class="text-slate-600 mb-4">Speak with an AI specialist</p>
+                    <a href="tel:+1-555-AI-BRIDGE" class="text-cyan-600 font-semibold hover:text-cyan-700 transition-colors">
+                        +1 (555) AI-BRIDGE
+                    </a>
+                </div>
+
+                <div class="text-center scroll-reveal">
+                    <div class="text-4xl mb-4">💬</div>
+                    <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Live Chat</h3>
+                    <p class="text-slate-600 mb-4">Instant support and consultation</p>
+                    <button onclick="startLiveChat()" class="text-cyan-600 font-semibold hover:text-cyan-700 transition-colors">
+                        Start Chat Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="font-display font-bold text-3xl mb-4">
+                    Bromho <span class="gradient-text">AI Solutions</span>
+                </div>
+                <p class="text-slate-400 mb-8 max-w-2xl mx-auto">
+                    Bridging the gap between AI potential and business reality through sophisticated middleware integration solutions.
+                </p>
+                <div class="border-t border-slate-800 pt-8">
+                    <p class="text-slate-500">
+                        © 2025 Bromho AI Solutions LLP. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

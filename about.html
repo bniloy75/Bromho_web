@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Bromho AI Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+        
+        :root {
+            --primary: #1e293b;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --neutral: #64748b;
+            --bg: #fafafa;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--bg);
+        }
+        
+        .font-display {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.2);
+        }
+        
+        .dashboard-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-panel:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+        }
+        
+        .metric-widget {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-widget:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.3);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 16px;
+            height: 16px;
+            background: var(--secondary);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 2px var(--secondary);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 24px;
+            width: 2px;
+            height: calc(100% + 16px);
+            background: linear-gradient(to bottom, var(--secondary), transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .achievement-card {
+            background: white;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease;
+        }
+        
+        .pulse-indicator {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-display font-bold text-2xl text-slate-800">
+                    <a href="index.html">Bromho <span class="gradient-text">AI</span></a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Home</a>
+                    <a href="solutions.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Solutions</a>
+                    <a href="about.html" class="nav-link text-cyan-600 font-medium">About</a>
+                    <a href="contact.html" class="nav-link text-slate-700 hover:text-cyan-600 font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-12 bg-gradient-to-br from-slate-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12 scroll-reveal">
+                <h1 class="font-display font-bold text-5xl lg:text-6xl text-slate-800 mb-6">
+                    About <span class="gradient-text">Bromho AI</span>
+                </h1>
+                <p class="text-xl text-slate-600 max-w-4xl mx-auto">
+                    We are pioneers in AI integration middleware, connecting the world's most advanced language models 
+                    with business applications to create intelligent, scalable solutions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Mission -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="font-display font-bold text-4xl text-slate-800 mb-6">
+                        Our <span class="gradient-text">Mission</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                        At Bromho AI Solutions, we believe that the future of business lies in the seamless integration 
+                        of artificial intelligence with everyday applications. Our mission is to bridge the complex gap 
+                        between cutting-edge AI models and practical business solutions.
+                    </p>
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                        We specialize in creating sophisticated middleware that connects frontend applications with 
+                        backend language models, enabling businesses to leverage AI power without the complexity of 
+                        direct integration. Our solutions are designed to be scalable, secure, and performant.
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-2xl">🚀</div>
+                        <div>
+                            <div class="font-semibold text-slate-800">Innovation First</div>
+                            <div class="text-slate-600">Pushing the boundaries of AI integration</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-reveal">
+                    <img src="resources/team-photo.png" alt="Bromho AI Team" class="w-full h-auto rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Dashboard -->
+    <section class="py-20 bg-gradient-to-br from-slate-800 to-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl mb-6">
+                    Live Performance <span class="gradient-text">Dashboard</span>
+                </h2>
+                <p class="text-xl text-slate-300 max-w-3xl mx-auto">
+                    Monitor our integration platform performance in real-time. See how our middleware 
+                    handles thousands of requests with exceptional reliability and speed.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-4 gap-6 mb-12">
+                <div class="metric-widget scroll-reveal">
+                    <div class="text-3xl mb-2">⚡</div>
+                    <div class="text-3xl font-bold text-cyan-400 mb-1" id="live-response-time">42ms</div>
+                    <div class="text-slate-300 text-sm">Avg Response Time</div>
+                    <div class="pulse-indicator inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+                <div class="metric-widget scroll-reveal">
+                    <div class="text-3xl mb-2">🔄</div>
+                    <div class="text-3xl font-bold text-amber-400 mb-1" id="live-throughput">2,847/min</div>
+                    <div class="text-slate-300 text-sm">Requests/Minute</div>
+                    <div class="pulse-indicator inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+                <div class="metric-widget scroll-reveal">
+                    <div class="text-3xl mb-2">✅</div>
+                    <div class="text-3xl font-bold text-green-400 mb-1" id="live-success-rate">99.8%</div>
+                    <div class="text-slate-300 text-sm">Success Rate</div>
+                    <div class="pulse-indicator inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+                <div class="metric-widget scroll-reveal">
+                    <div class="text-3xl mb-2">👥</div>
+                    <div class="text-3xl font-bold text-purple-400 mb-1" id="live-active-users">1,234</div>
+                    <div class="text-slate-300 text-sm">Active Users</div>
+                    <div class="pulse-indicator inline-block w-2 h-2 bg-green-400 rounded-full mt-2"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-panel p-8 scroll-reveal">
+                <h3 class="font-display font-semibold text-2xl text-slate-800 mb-6">Real-time Performance Metrics</h3>
+                <div id="performance-dashboard" style="height: 400px;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Our <span class="gradient-text">Team</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Meet the experts behind Bromho AI Solutions - a diverse team of engineers, 
+                    researchers, and AI specialists dedicated to advancing integration technology.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="team-card shadow-lg scroll-reveal" onclick="showTeamModal('sarah')">
+                    <div class="h-64 bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center">
+                        <div class="text-6xl text-white">👩‍💼</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Dr. Sarah Chen</h3>
+                        <div class="text-cyan-600 font-medium mb-3">Chief Technology Officer</div>
+                        <p class="text-slate-600 text-sm">
+                            PhD in AI Systems from MIT. 15+ years experience in distributed systems 
+                            and machine learning architecture.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card shadow-lg scroll-reveal" onclick="showTeamModal('michael')">
+                    <div class="h-64 bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+                        <div class="text-6xl text-white">👨‍💻</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Michael Rodriguez</h3>
+                        <div class="text-cyan-600 font-medium mb-3">Lead Integration Engineer</div>
+                        <p class="text-slate-600 text-sm">
+                            Expert in middleware architecture and API design. Former senior engineer 
+                            at Google Cloud and Microsoft Azure.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="team-card shadow-lg scroll-reveal" onclick="showTeamModal('priya')">
+                    <div class="h-64 bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center">
+                        <div class="text-6xl text-white">👩‍🔬</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Dr. Priya Patel</h3>
+                        <div class="text-cyan-600 font-medium mb-3">AI Research Director</div>
+                        <p class="text-slate-600 text-sm">
+                            Leading research in LLM optimization and prompt engineering. 
+                            Published 30+ papers in top-tier AI conferences.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="py-20 bg-gradient-to-br from-slate-50 to-cyan-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Our <span class="gradient-text">Journey</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    From startup to industry leader - our milestones in advancing AI integration technology.
+                </p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-semibold text-xl text-slate-800">Company Founded</h3>
+                            <div class="text-cyan-600 font-semibold">2021</div>
+                        </div>
+                        <p class="text-slate-600">
+                            Bromho AI Solutions was founded with the vision of making AI integration accessible 
+                            to businesses of all sizes. Started with a team of 3 engineers in San Francisco.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-semibold text-xl text-slate-800">First Major Integration</h3>
+                            <div class="text-cyan-600 font-semibold">2022</div>
+                        </div>
+                        <p class="text-slate-600">
+                            Successfully deployed our middleware solution for a Fortune 500 e-commerce company, 
+                            processing over 1M requests per day with 99.9% uptime.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-semibold text-xl text-slate-800">Series A Funding</h3>
+                            <div class="text-cyan-600 font-semibold">2023</div>
+                        </div>
+                        <p class="text-slate-600">
+                            Raised $15M in Series A funding led by top-tier VCs. Expanded team to 25 employees 
+                            and opened new offices in New York and London.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-semibold text-xl text-slate-800">Platform Expansion</h3>
+                            <div class="text-cyan-600 font-semibold">2024</div>
+                        </div>
+                        <p class="text-slate-600">
+                            Launched our next-generation integration platform supporting 50+ AI models 
+                            and serving 500+ enterprise clients worldwide.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-white rounded-xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-display font-semibold text-xl text-slate-800">Industry Leadership</h3>
+                            <div class="text-cyan-600 font-semibold">2025</div>
+                        </div>
+                        <p class="text-slate-600">
+                            Recognized as a leader in AI integration middleware by Gartner and Forrester. 
+                            Now processing over 1B requests monthly with 99.99% reliability.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-display font-bold text-4xl lg:text-5xl text-slate-800 mb-6">
+                    Awards & <span class="gradient-text">Recognition</span>
+                </h2>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    Industry recognition for our innovation and excellence in AI integration technology.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="achievement-card bg-white rounded-xl p-6 shadow-lg scroll-reveal">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-4xl">🏆</div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">AI Excellence Award 2024</h3>
+                            <p class="text-slate-600 mb-3">
+                                Recognized for outstanding innovation in AI middleware solutions by TechCrunch 
+                                Disrupt Awards.
+                            </p>
+                            <div class="text-cyan-600 font-semibold text-sm">2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card bg-white rounded-xl p-6 shadow-lg scroll-reveal">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-4xl">⭐</div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Gartner Cool Vendor</h3>
+                            <p class="text-slate-600 mb-3">
+                                Named a Gartner Cool Vendor in AI Core Technologies for our innovative 
+                                approach to LLM integration.
+                            </p>
+                            <div class="text-cyan-600 font-semibold text-sm">2024</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card bg-white rounded-xl p-6 shadow-lg scroll-reveal">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-4xl">🚀</div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">Fastest Growing Startup</h3>
+                            <p class="text-slate-600 mb-3">
+                                Ranked #3 in Deloitte's Technology Fast 500 for achieving 2,500% 
+                                revenue growth over three years.
+                            </p>
+                            <div class="text-cyan-600 font-semibold text-sm">2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card bg-white rounded-xl p-6 shadow-lg scroll-reveal">
+                    <div class="flex items-start space-x-4">
+                        <div class="text-4xl">🔒</div>
+                        <div>
+                            <h3 class="font-display font-semibold text-xl text-slate-800 mb-2">SOC 2 Type II Certified</h3>
+                            <p class="text-slate-600 mb-3">
+                                Achieved SOC 2 Type II certification, demonstrating our commitment 
+                                to security and data protection.
+                            </p>
+                            <div class="text-cyan-600 font-semibold text-sm">2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center">
+                <div class="font-display font-bold text-3xl mb-4">
+                    Bromho <span class="gradient-text">AI Solutions</span>
+                </div>
+                <p class="text-slate-400 mb-8 max-w-2xl mx-auto">
+                    Bridging the gap between AI potential and business reality through sophisticated middleware integration solutions.
+                </p>
+                <div class="border-t border-slate-800 pt-8">
+                    <p class="text-slate-500">
+                        © 2025 Bromho AI Solutions LLP. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
